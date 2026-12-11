@@ -1,0 +1,17 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install qpdf
+        run: brew install qpdf
+      - name: Engine integration tests
+        run: ./test.sh
+      - name: Build native app
+        run: ./build.sh
